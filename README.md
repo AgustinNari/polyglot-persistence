@@ -135,7 +135,7 @@ From the repository root, create the local environment file **once**, without ov
 if (-not (Test-Path -LiteralPath infra/.env)) { Copy-Item infra/.env.example infra/.env }
 ```
 
-On Bash, use `cp -n infra/.env.example infra/.env` instead. Edit `infra/.env` locally and fill in `MSSQL_SA_PASSWORD` with a **new**, unique development password. Keep the single-quoted, single-line format from the example, with no embedded single quotes. SQL Server requires 8–128 characters and characters from at least three categories: uppercase letters, lowercase letters, digits, and symbols. Empty placeholders intentionally block startup. `DEMO_USER_PASSWORD` can remain empty unless you explicitly run the demo-data loader.
+On Bash, use `cp -n infra/.env.example infra/.env` instead. Edit `infra/.env` locally and fill in `MSSQL_SA_PASSWORD` with a **new**, unique development password. Keep the single-quoted, single-line format from the example, with no embedded single quotes. SQL Server requires 8-128 characters and characters from at least three categories: uppercase letters, lowercase letters, digits, and symbols. Empty placeholders intentionally block startup. `DEMO_USER_PASSWORD` can remain empty unless you explicitly run the demo-data loader.
 
 `infra/.env` is ignored by Git. Never commit it, reuse the formerly versioned credential, or paste credentials into logs. Changing this file does **not** rotate the SQL login in an existing database volume; use new dedicated volumes for a new demonstration environment, and inspect existing volumes before reuse.
 
